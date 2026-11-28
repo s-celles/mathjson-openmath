@@ -7,10 +7,19 @@ OpenMath symbol is refused, with the path of the node and the reason. A second
 entry writes GIAC input, through OpenMath where possible and through a marked
 fallback otherwise.
 
-```
-MathLive → MathJSON ─► mathjson-openmath ──────► OpenMath ─► giac-wasm/openmath ─► GIAC
-                     └► mathjson-openmath/giac ─► GIAC input: OpenMath parts + a marked
-                                                  fallback for what the table lacks
+```mermaid
+flowchart LR
+  ML["MathLive<br/>Compute Engine"] -- MathJSON --> CORE["toOpenMath<br/><i>mathjson-openmath</i>"]
+  PWO["PWO expression tree"] -- "adapter to MathJSON" --> CORE
+  CORE -- "OpenMath JSON" --> EVAL["evalOpenMath<br/><i>giac-wasm/openmath</i>"]
+  ML -- MathJSON --> GIACENTRY["toGiac<br/><i>mathjson-openmath/giac</i>"]
+  GIACENTRY -- "OpenMath parts" --> SRC["giacSource<br/><i>giac-wasm/openmath</i>"]
+  SRC -- "GIAC text" --> GIACENTRY
+  GIACENTRY -- "GIAC input in id(…),<br/>with a marked fallback" --> RUN["giac.eval<br/><i>giac-wasm</i>"]
+  EVAL --> GIAC[("GIAC")]
+  RUN --> GIAC
+  TABLE[["giac-openmath table"]] -. "symbols and entries" .-> CORE
+  TABLE -. "GIAC forms" .-> SRC
 ```
 
 - **Engine-neutral** main entry, **no runtime dependency** (no Compute Engine,
