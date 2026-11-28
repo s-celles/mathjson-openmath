@@ -49,7 +49,7 @@ jobs:
             git worktree add --detach "$work"
             git -C "$work" checkout --orphan dist
           fi
-          git -C "$work" rm -rq --ignore-unmatch .
+          git -C "$work" rm -rqf --ignore-unmatch .
           mkdir -p "$work/dist"
           cp -r dist/. "$work/dist/"
           cp README.md LICENSE CHANGELOG.md "$work/"
