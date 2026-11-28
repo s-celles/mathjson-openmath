@@ -1,0 +1,35 @@
+{
+  "name": "@scelles/mathjson-openmath",
+  "version": "0.1.0",
+  "description": "MathJSON (MathLive, Compute Engine) to OpenMath, without guessing; and to GIAC input, with a marked fallback",
+  "license": "MIT",
+  "author": "Sébastien Celles (https://github.com/s-celles)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s-celles/mathjson-openmath.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./giac": {
+      "types": "./dist/giac/index.d.ts",
+      "default": "./dist/giac/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cortex-js/compute-engine": "0.169.2",
+    "@types/bun": "1.3.14",
+    "giac-wasm": "https://github.com/JuliaGiac/giac/releases/download/giac-wasm-v200.100.0/giac-wasm-200.100.0.tgz",
+    "typescript": "7.0.2"
+  }
+}
