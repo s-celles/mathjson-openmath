@@ -27,9 +27,12 @@ Users: [CAScad](https://github.com/s-celles/CAScad) and
 [Progressive Web Office](https://github.com/s-celles/progressive-web-office)
 (CAS-007), which turns its own expression tree into MathJSON first.
 
-```
-MathLive / PWO Expr → MathJSON ─► mathjson-openmath ─────► OpenMath ─► giac-wasm/openmath ─► GIAC
-                                └► mathjson-openmath/giac ─► GIAC input (OpenMath parts + marked fallback)
+```mermaid
+flowchart LR
+  IN["MathLive / PWO Expr"] -- MathJSON --> CORE["mathjson-openmath"]
+  IN -- MathJSON --> GIACENTRY["mathjson-openmath/giac"]
+  CORE -- OpenMath --> GWO["giac-wasm/openmath"] --> GIAC[("GIAC")]
+  GIACENTRY -- "GIAC input: OpenMath parts<br/>and a marked fallback" --> GIAC
 ```
 
 ## 2. MathJSON input (IN)
